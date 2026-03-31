@@ -14,7 +14,7 @@ MethodEditor::MethodEditor(std::weak_ptr<Method> method_weak, const QString& cla
     if(auto method = method_weak.lock()){
         setWindowTitle("Implementation of " + method->declaration() + " in " + class_name);
         ui->textEdit->setText(method->get_definition_block());
-        connect(ui->save, &QPushButton::clicked, this, &MethodEditor::onSaveClick);
+        connect(ui->save, &QPushButton::clicked, this, &MethodEditor::on_save_click);
     }
 }
 
@@ -23,7 +23,7 @@ MethodEditor::~MethodEditor()
     delete ui;
 }
 
-void MethodEditor::onSaveClick() {
+void MethodEditor::on_save_click() {
     if(auto method = m_method_weak.lock()){
         method->set_definition_block(ui->textEdit->toPlainText());
         close();

@@ -16,7 +16,7 @@ public:
     MethodEditor(std::weak_ptr<Method> method_weak, const QString& class_name, QWidget *parent = nullptr);
     ~MethodEditor();
 private slots:
-    void onSaveClick();
+    void on_save_click();
 
 private:
     Ui::MethodEditor *ui;

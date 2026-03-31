@@ -42,8 +42,8 @@ public:
     CppClassView* get_view_from_node(SharedNodePtr);
 
     BranchType branch_type = BranchType::INHERITANCE;
-    bool linkageMode = false;
-    bool removeMode = false;
+    bool linkage_mode = false;
+    bool remove_mode = false;
 
     void add_item(std::shared_ptr<Composition> item, const double coord_x = 0.0, const double coord_y = 0.0);
     void set_title(const QString&);
@@ -59,12 +59,12 @@ signals:
     void node_added(CppClassView* node) const;
     void node_removed(CppClassView* node) const;
 public slots:
-    void onAddClassClicked();
-    void onAddStructClicked();
-    void onCheckRadioButtonClicked();
-    void onModeClicked();
-    void exportPNG();
-    void exportJSON();
+    void on_add_class_clicked();
+    void on_add_struct_clicked();
+    void on_check_radio_button_clicked();
+    void on_mode_clicked();
+    void export_png();
+    void export_json();
 
     void on_object_clicked(Composition* clickedClass);
     void on_generate_project();
@@ -93,9 +93,9 @@ private:
 
     void setup_actions();
 
-    void openNodeFactory(NodeType node_type);
+    void open_node_factory(NodeType node_type);
 
-    void onGenerateClicked(const QString& class_name, NodeType node_type);
+    void on_generate_clicked(const QString& class_name, NodeType node_type);
 
     QString& get_file_name();
 

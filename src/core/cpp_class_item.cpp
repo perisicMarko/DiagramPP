@@ -8,7 +8,7 @@ CppClassItem::CppClassItem(const QString& name, QGraphicsItem* parent)
 {
     setFlag(QGraphicsItem::ItemIsSelectable, true);
     setFlag(QGraphicsItem::ItemIsMovable, true);
-    updateBoundingRect();
+    update_bounding_rect();
 }
 
 QRectF CppClassItem::boundingRect() const
@@ -27,19 +27,19 @@ void CppClassItem::paint(QPainter* painter, const QStyleOptionGraphicsItem* opti
     painter->drawText(m_boundingRect, Qt::AlignCenter, m_name);
 }
 
-QString CppClassItem::getName() const
+QString CppClassItem::get_name() const
 {
     return m_name;
 }
 
-void CppClassItem::setName(const QString& name)
+void CppClassItem::set_name(const QString& name)
 {
     m_name = name;
-    updateBoundingRect();
+    update_bounding_rect();
     update();
 }
 
-void CppClassItem::updateBoundingRect()
+void CppClassItem::update_bounding_rect()
 {
     QFont font;
     QFontMetrics metrics(font);

@@ -14,14 +14,14 @@ public:
     QRectF boundingRect() const override;
     void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override;
 
-    QString getName() const;
-    void setName(const QString& name);
+    QString get_name() const;
+    void set_name(const QString& name);
 
 private:
     QString m_name;
     QRectF m_boundingRect;
 
-    void updateBoundingRect();
+    void update_bounding_rect();
 };
 
 #endif // CPPCLASSITEM_H

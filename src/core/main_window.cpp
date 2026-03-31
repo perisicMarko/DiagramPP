@@ -39,10 +39,10 @@ MainWindow::MainWindow(QWidget *parent)
         "QPushButton:hover { background-color: #666; }"
         );
     connect(ui->pbNew, &QPushButton::clicked,
-            this, &MainWindow::onNewProjectClicked);
+            this, &MainWindow::on_new_project_clicked);
 
     connect(ui->pbImport, &QPushButton::clicked,
-            this, &MainWindow::onImportProjectClicked);
+            this, &MainWindow::on_import_project_clicked);
 }
 
 MainWindow::~MainWindow()
@@ -50,7 +50,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::onNewProjectClicked()
+void MainWindow::on_new_project_clicked()
 {
     QInputDialog dialog(this);
     dialog.setWindowTitle("Project Name");
@@ -76,7 +76,7 @@ void MainWindow::onNewProjectClicked()
     }
 }
 
-void MainWindow::onImportProjectClicked()
+void MainWindow::on_import_project_clicked()
 {
     QString filePath = QFileDialog::getOpenFileName(
         this,

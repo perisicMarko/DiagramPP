@@ -294,21 +294,21 @@
          <number>12</number>
         </property>
         <item>
-         <widget class="QCheckBox" name="removeMode">
+         <widget class="QCheckBox" name="remove_mode">
           <property name="text">
            <string>Remove Mode</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QCheckBox" name="linkageMode">
+         <widget class="QCheckBox" name="linkage_mode">
           <property name="text">
            <string>Linkage Mode</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Inheritance">
+         <widget class="QRadioButton" name="inheritance">
           <property name="enabled">
            <bool>true</bool>
           </property>
@@ -321,35 +321,35 @@
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Association">
+         <widget class="QRadioButton" name="association">
           <property name="text">
            <string>Association</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Realization">
+         <widget class="QRadioButton" name="realization">
           <property name="text">
            <string>Realization</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Aggregation">
+         <widget class="QRadioButton" name="aggregation">
           <property name="text">
            <string>Aggregation</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Composition">
+         <widget class="QRadioButton" name="composition">
           <property name="text">
            <string>Composition</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QRadioButton" name="Dependency">
+         <widget class="QRadioButton" name="dependency">
           <property name="text">
            <string>Dependency</string>
           </property>
@@ -406,14 +406,14 @@
          </spacer>
         </item>
         <item>
-         <widget class="QPushButton" name="exportJSON">
+         <widget class="QPushButton" name="export_json">
           <property name="text">
            <string>Export JSON</string>
           </property>
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="exportPNG">
+         <widget class="QPushButton" name="export_png">
           <property name="text">
            <string>Export PNG</string>
           </property>

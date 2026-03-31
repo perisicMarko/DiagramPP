@@ -7,38 +7,38 @@
 class ImagePaths {
 public:
     static const QString inheritance() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_inheritance.png");
     }
 
     static const QString composition() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_composition.png");
     }
 
     static const QString aggregation() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_aggregation.png");
     }
 
     static const QString association() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_association.png");
     }
 
     static const QString dependency() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_dependency.png");
     }
 
     static const QString navigation() {
-        QDir cpath = getBasePath();
+        QDir cpath = get_base_path();
         return cpath.absoluteFilePath("Uml_navigation.png");
     }
 
 
 private:
-    static QDir getBasePath() {
+    static QDir get_base_path() {
         // QT automatically converts / in \ if OS is windows
         QDir buildPath(QCoreApplication::applicationDirPath());
         buildPath.cd("../../resources/images/");

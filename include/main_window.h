@@ -19,8 +19,8 @@ public:
     ~MainWindow();
 
 private slots:
-    void onNewProjectClicked();
-    void onImportProjectClicked();
+    void on_new_project_clicked();
+    void on_import_project_clicked();
 
 private:
     Ui::MainWindow *ui;

@@ -45,9 +45,9 @@ public:
 
     void mousePressEvent(QGraphicsSceneMouseEvent* event) override;
 
-    void addConnectionInfo(QGraphicsLineItem* line, bool isStart);
+    void add_connection_info(QGraphicsLineItem* line, bool isStart);
 
-    void removeLink(CppClassView* target, BranchType branch);
+    void remove_link(CppClassView* target, BranchType branch);
 
     QPointF get_top_center() const;
     QPointF get_bottom_center() const;
@@ -96,8 +96,8 @@ private:
     // Editable text items for now
     QVector<QGraphicsTextItem*> m_textItems;
 
-    void updateBoundingRect();
-    void updateTextItems();
+    void update_bounding_rect();
+    void update_text_items();
     void update_button();
 
     // void add_text(QString text, int y_offset, EditableTextItem::ItemType type = EditableTextItem::TitleType, int element_id = -1);
@@ -118,7 +118,7 @@ signals:
     void add_method_request(Composition* node, std::shared_ptr<Method> method);
     void edit_field_request(Composition* node, std::weak_ptr<Field> old_field, std::shared_ptr<Field> new_field);
     void edit_method_request(Composition* node, std::weak_ptr<Method> old_method,std::shared_ptr<Method> new_method);
-    void objectClicked(Composition* node);
+    void object_clicked(Composition* node);
 
 };
 
