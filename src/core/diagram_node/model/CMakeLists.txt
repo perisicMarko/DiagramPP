@@ -3,6 +3,7 @@ add_library(model INTERFACE)
 target_include_directories(model INTERFACE
     ${PROJECT_SOURCE_DIR}/src
     ${PROJECT_SOURCE_DIR}/src/core
+    ${PROJECT_SOURCE_DIR}/src/core/diagram_node
     ${CMAKE_CURRENT_BINARY_DIR}
 )
 

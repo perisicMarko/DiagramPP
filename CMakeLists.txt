@@ -51,6 +51,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(DiagramPP
         MANUAL_FINALIZATION
         src/core/main.cpp
+        src/core/project_generator/ErrorMessage/warning.h src/core/project_generator/ErrorMessage/warning.cpp
+        src/core/project_generator/generate_result/result_message.h src/core/project_generator/generate_result/result_message.cpp
 
     )
     qt_add_executable(DiagramTest
