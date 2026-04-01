@@ -1,4 +1,4 @@
-#include "recoveyLog.h"
+#include "recoveryLog.h"
 #include <ctime>
 #include <sstream>
 #include <iostream>
