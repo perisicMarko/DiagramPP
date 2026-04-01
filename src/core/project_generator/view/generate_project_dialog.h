@@ -6,7 +6,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QButtonGroup>
-#include "project_generator.h"
+#include "project_generator/project_generator.h"
 
 class generateProjectDialog : public QDialog {
     Q_OBJECT

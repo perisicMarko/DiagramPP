@@ -8,7 +8,7 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QInputDialog>
-#include "generate_project_dialog.h"
+#include "project_generator/view/generate_project_dialog.h"
 #include <QMessageBox>
 #include <fstream>
 #include "serializers/diagram_json_serializer.h"
@@ -481,4 +481,3 @@ void Board::on_node_added(SharedNodePtr target) {
     auto node = get_view_from_node(target);
     emit node_added(node);
 }
-

@@ -28,125 +28,7 @@ set(CMAKE_AUTORCC ON)
 # Pronađi Qt
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
-
-# Core sources and headers
-set(CORE_HEADERS
-    src/core/cpp_class_item.h
-    src/core/history.h
-    src/core/import_project.h
-    src/core/main_window.h
-    src/core/new_project.h
-    src/core/Board.h
-    src/core/graph/diagram_graph.h
-    src/core/model/base/visibility.h
-    src/core/model/base/reference.h
-    src/core/model/elements/argument.h
-    src/core/model/elements/class_element.h
-    src/core/model/elements/type/type.h
-    src/core/model/elements/type/regular_type.h
-    src/core/model/elements/type/generic_type.h
-    src/core/model/elements/type/namespace_type.h
-    src/core/model/elements/type/pointer_type.h
-    src/core/model/elements/field.h
-    src/core/model/elements/method.h
-    src/core/model/elements/destructor.h
-    src/core/model/elements/composition/cpp_class.h
-    src/core/model/elements/composition/cpp_struct.h
-    src/core/model/elements/composition/composition.h
-    src/core/model/elements/constructor/constructor.h
-    src/core/model/elements/constructor/default_constructor.h
-    src/core/model/elements/constructor/copy_constructor.h
-    src/core/model/base/uml_class_diagram_node.h
-    src/core/view/cpp_class_view.h
-    src/core/validator.h
-    src/commandManager/command_manager.h
-    src/commandManager/command.h
-    src/commandManager/composite_command.h
-    src/commandManager/add_node_command.h
-    src/commandManager/remove_node_command.h
-    src/commandManager/remove_node_with_branches_command.h
-    src/commandManager/add_branch_command.h
-    src/commandManager/remove_branch_command.h
-    src/core/project_generator.h
-    src/core/model/base/branches.h
-    src/core/view/member_dialog_base.h
-    src/core/view/field_dialog.h
-    src/core/view/method_dialog.h
-    src/core/methodeditor.h
-    src/core/widget/class_element_text.h
-    src/serializers/diagram_json_serializer.h
-    src/serializers/node_serializers.h
-    src/serializers/composition_element_serializers.h
-    src/serializers/utils/utils.h
-    src/core/view/signal_processor.h
-    src/core/recoveryLog.h
-    src/core/generate_project_dialog.h
-)
-
-set(CORE_SOURCES
-    src/core/cpp_class_item.cpp
-    src/core/history.cpp
-    src/core/import_project.cpp
-    src/core/main_window.cpp
-    src/core/new_project.cpp
-    src/core/Board.cpp
-    src/core/validator.cpp
-    src/core/graph/diagram_graph.cpp
-    src/core/model/base/visibility.cpp
-    src/core/model/base/reference.cpp
-    src/core/model/elements/argument.cpp
-    src/core/model/elements/class_element.cpp
-    src/core/model/elements/type/regular_type.cpp
-    src/core/model/elements/type/generic_type.cpp
-    src/core/model/elements/type/namespace_type.cpp
-    src/core/model/elements/type/pointer_type.cpp
-    src/core/model/elements/field.cpp
-    src/core/model/elements/method.cpp
-    src/core/model/elements/destructor.cpp
-    src/core/model/elements/composition/cpp_class.cpp
-    src/core/model/elements/composition/cpp_struct.cpp
-    src/core/model/elements/composition/composition.cpp
-    src/core/model/elements/constructor/constructor.cpp
-    src/core/model/elements/constructor/default_constructor.cpp
-    src/core/model/elements/constructor/copy_constructor.cpp
-    src/core/model/base/uml_class_diagram_node.cpp
-    src/core/view/cpp_class_view.cpp
-    src/commandManager/command_manager.cpp
-    src/commandManager/composite_command.cpp
-    src/commandManager/add_node_command.cpp
-    src/commandManager/remove_node_command.cpp
-    src/commandManager/remove_node_with_branches_command.cpp
-    src/commandManager/add_branch_command.cpp
-    src/commandManager/remove_branch_command.cpp
-    src/core/project_generator.cpp
-    src/core/model/base/branches.cpp
-    src/core/view/member_dialog_base.cpp
-    src/core/view/field_dialog.cpp
-    src/core/view/method_dialog.cpp
-    src/core/methodeditor.cpp
-    src/core/widget/class_element_text.cpp
-    src/serializers/diagram_json_serializer.cpp
-    src/serializers/node_serializers.cpp
-    src/serializers/composition_element_serializers.cpp
-    src/serializers/utils/utils.cpp
-    src/core/view/signal_processor.cpp
-    src/core/recoveryLog.cpp
-    src/core/generate_project_dialog.cpp
-)
-
-set(UI_SOURCES
-    src/ui/main_window.ui
-    src/ui/Board.ui
-    src/ui/methodeditor.ui
-)
-
-# Glavni projekat izvori
-set(PROJECT_SOURCES
-    ${CORE_HEADERS}
-    ${CORE_SOURCES}
-    ${UI_SOURCES}
-)
-
+add_subdirectory(src)
 
 set(TEST_SOURCES
     test/test_main.cpp
@@ -169,24 +51,31 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(DiagramPP
         MANUAL_FINALIZATION
         src/core/main.cpp
-        ${PROJECT_SOURCES}
 
     )
     qt_add_executable(DiagramTest
         MANUAL_FINALIZATION
-        ${PROJECT_SOURCES}
         ${TEST_SOURCES}
     )
 else()
-    add_executable(DiagramPP ${PROJECT_SOURCES})
+    add_executable(DiagramPP src/core/main.cpp)
     add_executable(DiagramTest ${TEST_SOURCES})
 endif()
 
 # Linkovanje Qt biblioteka
-target_link_libraries(DiagramPP PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(DiagramPP PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    src
+)
 target_link_libraries(DiagramTest
     PRIVATE Qt${QT_VERSION_MAJOR}::Widgets
     Catch2::Catch2WithMain
+    src
+)
+
+target_include_directories(DiagramTest PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
 )
 
 
@@ -210,20 +99,8 @@ install(TARGETS DiagramPP
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-target_include_directories(DiagramPP PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-target_include_directories(DiagramTest PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/core
-    ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 # Finalizacija Qt6
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(DiagramPP)
     qt_finalize_executable(DiagramTest)
 endif()
-

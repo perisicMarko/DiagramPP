@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include "validator.h"
+#include "validator/validator.h"
 #include "model/base/branches.h"
 #include "model/elements/composition/composition.h"
 #include "model/elements/composition/cpp_class.h"

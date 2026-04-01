@@ -1,6 +1,5 @@
 #include "main_window.h"
 #include "ui_main_window.h"
-#include "new_project.h"
 #include "Board.h"
 #include "serializers/diagram_json_serializer.h"
 #include <QFileDialog>

@@ -2,7 +2,7 @@
 #define BOARD_H
 
 #include "graph/diagram_graph.h"
-#include "recoveryLog.h"
+#include "recoveryLog/recoveryLog.h"
 #include <QWidget>
 #include <QGraphicsScene>
 #include <model/elements/field.h>
