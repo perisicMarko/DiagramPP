@@ -21,19 +21,14 @@ namespace {
     }
 };
 
-void NodeSerializers::serialize_composition_node(std::ostream& output_stream, int indentation_counter, const Composition* composition_node)
+void NodeSerializers::serialize_composition_node(std::ostream& output_stream, const int indentation_counter, const Composition* composition_node)
 {
     output_stream<< "{\n";
-    ++indentation_counter;
 
-    SerializeHelpers::write_indented_string_field(output_stream, indentation_counter, "label", composition_node->get_label().toStdString());
+    SerializeHelpers::write_indented_string_field(output_stream, indentation_counter + 1, "label", composition_node->get_label().toStdString());
     output_stream << ",\n";
-    SerializeHelpers::write_indented_string_field(output_stream, indentation_counter, "name", composition_node->get_name().toStdString());
+    SerializeHelpers::write_indented_string_field(output_stream, indentation_counter + 1, "name", composition_node->get_name().toStdString());
     output_stream << ",\n";
-
-
-    // [TODO] SERIALIZE copy constructor visibility
-
 
     // CONSTRUCTORS
     QList<DefaultConstructor*> constructors_raw_pointers = {};
@@ -67,7 +62,6 @@ void NodeSerializers::serialize_composition_node(std::ostream& output_stream, in
     SerializeHelpers::write_indented_serialized_list_field<Method>(output_stream, indentation_counter, "methods", methods_raw_pointers, &CompositionElementSerializers::serialize_method);
     output_stream << '\n';
 
-    --indentation_counter;
     SerializeHelpers::indent(output_stream, indentation_counter); output_stream<< "}";
 }
 

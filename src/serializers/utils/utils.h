@@ -19,14 +19,14 @@ namespace SerializeHelpers{
     }
 
     template <typename T>
-    void write_indented_serialized_field(std::ostream& output_stream, const int indentation_counter, const std::string& key, T* value, std::function<void(std::ostream&, const int, T*)> serializer) {
+    void write_indented_serialized_field(std::ostream& output_stream, const int indentation_counter, const std::string& key, const T* value, std::function<void(std::ostream&, const int, const T*)> serializer) {
         SerializeHelpers::indent(output_stream, indentation_counter);
         write_with_quotes(output_stream, key);
         output_stream << ": ";
 
         serializer(output_stream, indentation_counter, value);
-
     }
+
 
     template <typename T>
     void write_indented_serialized_list_field(std::ostream& output_stream, const int indentation_counter, const std::string& key, const QList<T*>& list, std::function<void(std::ostream&, const int, T*)> serializer) {
