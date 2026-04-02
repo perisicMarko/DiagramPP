@@ -12,6 +12,20 @@ class IUMLClassDiagramNode;
 
 namespace ProjectGenerator
 {
+    class GenerateResult
+    {
+    public:
+        explicit GenerateResult(const std::string& message, const bool m_success);
+        GenerateResult(const GenerateResult& other);
+        GenerateResult& operator=(const GenerateResult& other);
+        ~GenerateResult() = default;
+
+        inline std::string message() const { return m_message; }
+        inline bool success() const { return m_success; }
+    private:
+        bool m_success;
+        std::string m_message;
+    };
 
     constexpr std::string_view root_cmake =
     R"(cmake_minimum_required(VERSION 3.16)
@@ -31,7 +45,6 @@ target_include_directories()
 add_executable()
 target_link_libraries())";
 
-    // definition goes globally everytime included because of header files. (fixed with inline)
     inline std::map<std::string, std::vector<std::string>> project_hierarchy = {
         {"include", {}},
         {"src", {"core", "utils"}},
@@ -41,7 +54,6 @@ target_link_libraries())";
         {"hpp", {"include"}},
         {"cpp", {"src", "core"}},
     };
-
     enum GenerationStatusCode{
         OK,
         EXISTING_PROJECT_DIR_ON_PATH,
@@ -61,7 +73,7 @@ target_link_libraries())";
         OFF
     };
 
-    GenerationStatusCode generate(const graph_type& diagram,  const std::string& path, std::string& project_dir_name, const FileNameNotation notation, const ReplaceToggle replace_mode);
+    GenerateResult generate(const graph_type& diagram,  const std::string& path, std::string& project_dir_name, const FileNameNotation notation, const ReplaceToggle replace_mode);
 };
 
 #endif // PROJECT_GENERATOR_H

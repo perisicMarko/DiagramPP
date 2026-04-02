@@ -53,6 +53,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         src/core/main.cpp
         src/core/project_generator/ErrorMessage/warning.h src/core/project_generator/ErrorMessage/warning.cpp
         src/core/project_generator/generate_result/result_message.h src/core/project_generator/generate_result/result_message.cpp
+        src/core/project_generator/generate_result/generate_result.h src/core/project_generator/generate_result/generate_result.cpp
 
     )
     qt_add_executable(DiagramTest

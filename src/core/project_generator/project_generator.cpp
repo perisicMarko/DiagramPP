@@ -13,16 +13,16 @@ namespace { // utlis
         fs::remove_all(path); // recursively delete content in dir on path and dir on path itself
     }
 
-    ProjectGenerator::GenerationStatusCode determine_error_code(const std::error_code& ec){
+    ProjectGenerator::GenerateResult determine_error_code(const std::error_code& ec){
         if(ec == std::errc::permission_denied){
-            return ProjectGenerator::GenerationStatusCode::PERMISSION_DENIED;
+            return ProjectGenerator::GenerateResult("Permission denied.", false);
         }
 
         if(ec == std::errc::no_space_on_device){
-            return ProjectGenerator::GenerationStatusCode::NO_MEMORY_SPACE;
+            return ProjectGenerator::GenerateResult("No enough memory space on your device.", false);
         }
 
-        return ProjectGenerator::GenerationStatusCode::FILE_NOT_CREATED;
+        return ProjectGenerator::GenerateResult("All good.", true);
     }
 
     const std::unordered_set<SharedNodePtr> retrieve_diagram_nodes(const graph_type& diagram){
@@ -77,7 +77,7 @@ namespace { // utlis
         return file_name;
     }
 
-    ProjectGenerator::GenerationStatusCode generate_cmake(const fs::path& path, std::string_view content){
+    ProjectGenerator::GenerateResult generate_cmake(const fs::path& path, std::string_view content){
         std::fstream file_stream;
         file_stream.open(fs::path(path).append("CMakeLists.txt"), std::fstream::out);
 
@@ -85,16 +85,16 @@ namespace { // utlis
             file_stream << content;
             file_stream.close();
         }else{
-            return ProjectGenerator::GenerationStatusCode::FILE_NOT_CREATED;
+            return ProjectGenerator::GenerateResult("CMake generate failed.", false);
         }
 
-        return ProjectGenerator::GenerationStatusCode::OK;
+        return ProjectGenerator::GenerateResult("All good.", true);
     }
 
-    ProjectGenerator::GenerationStatusCode generate_dir_hierarchy(const fs::path& root_path, std::error_code& ec){
-        auto gen_cmake_status = generate_cmake(root_path, ProjectGenerator::root_cmake);
-        if(gen_cmake_status != ProjectGenerator::GenerationStatusCode::OK){
-            return gen_cmake_status;
+    ProjectGenerator::GenerateResult generate_dir_hierarchy(const fs::path& root_path, std::error_code& ec){
+        auto generate_cmake_result = generate_cmake(root_path, ProjectGenerator::root_cmake);
+        if(!generate_cmake_result.success()){
+            return generate_cmake_result;
         }
 
         std::fstream file_stream;
@@ -114,18 +114,18 @@ namespace { // utlis
                 }
                 ec.clear();
 
-                gen_cmake_status = generate_cmake(subdir, ProjectGenerator::subdir_cmake);
-                if(gen_cmake_status != ProjectGenerator::GenerationStatusCode::OK){
-                    return gen_cmake_status;
+                generate_cmake_result = generate_cmake(subdir, ProjectGenerator::subdir_cmake);
+                if(!generate_cmake_result.success()){
+                    return generate_cmake_result;
                 }
             }
         }
 
-        return ProjectGenerator::OK;
+        return ProjectGenerator::GenerateResult("All good.", true);
     }
 
 
-    ProjectGenerator::GenerationStatusCode generate_files(const graph_type& diagram, const fs::path& root_path, const ProjectGenerator::FileNameNotation notation){
+    ProjectGenerator::GenerateResult generate_files(const graph_type& diagram, const fs::path& root_path, const ProjectGenerator::FileNameNotation notation){
         auto &nodes = retrieve_diagram_nodes(diagram);
         std::fstream file_stream;
         for (auto& node : nodes){
@@ -137,13 +137,11 @@ namespace { // utlis
                 file_stream.open(cpp_file_path.append(name+".cpp"), std::fstream::out);
 
                 fs::permissions(root_path, fs::perms::all, fs::perm_options::add);
-                // debugged: problem with permission, file is not created on given path
-                // if is never evaluated as true -> files are not created
                 if(file_stream.is_open()){
                     file_stream << node->definition().toStdString();
                     file_stream.close();
                 }else{
-                    return ProjectGenerator::GenerationStatusCode::FILE_NOT_CREATED;
+                    return ProjectGenerator::GenerateResult("Generating source files failed.", false);
                 }
             }
 
@@ -155,14 +153,33 @@ namespace { // utlis
                 file_stream << node->declaration().toStdString();
                 file_stream.close();
             }else{
-                return ProjectGenerator::GenerationStatusCode::FILE_NOT_CREATED;
+                return ProjectGenerator::GenerateResult("Generating header files failed.", false);
             }
         }
-        return ProjectGenerator::OK;
+        return ProjectGenerator::GenerateResult("All good.", true);
     }
 };
 
-ProjectGenerator::GenerationStatusCode ProjectGenerator::generate(const graph_type& diagram, const std::string& path, std::string& project_dir_name, const ProjectGenerator::FileNameNotation notation, const ProjectGenerator::ReplaceToggle replace_mode){
+ProjectGenerator::GenerateResult::GenerateResult(const std::string& message, const bool success)
+    : m_message(message), m_success(success)
+{
+}
+
+ProjectGenerator::GenerateResult& ProjectGenerator::GenerateResult::operator=(const GenerateResult& other)
+{
+    if(this != &other){
+        m_message = other.m_message;
+        m_success = other.m_success;
+    }
+    return *this;
+}
+
+ProjectGenerator::GenerateResult::GenerateResult(const GenerateResult& other)
+    : m_success(other.m_success), m_message(other.m_message)
+{
+}
+
+ProjectGenerator::GenerateResult ProjectGenerator::generate(const graph_type& diagram, const std::string& path, std::string& project_dir_name, const ProjectGenerator::FileNameNotation notation, const ProjectGenerator::ReplaceToggle replace_mode){
     namespace fs = std::filesystem;
     // ensures project_dir_name is string, NOT path string
     project_dir_name.erase(std::remove(project_dir_name.begin(), project_dir_name.end(), '/'), project_dir_name.end());
@@ -170,14 +187,16 @@ ProjectGenerator::GenerationStatusCode ProjectGenerator::generate(const graph_ty
     fs::path root_path = fs::path(path);
 
     if(!fs::exists(root_path) || !fs::is_directory(root_path)){
-        return ProjectGenerator::GenerationStatusCode::NO_SUCH_DIR;
+        GenerateResult res("No such dir on given path.", false);
+        return res;
     }
 
     root_path.append(project_dir_name);
 
     if(fs::exists(root_path)){
         if(replace_mode == ProjectGenerator::ReplaceToggle::OFF){
-            return ProjectGenerator::GenerationStatusCode::EXISTING_PROJECT_DIR_ON_PATH;
+            GenerateResult res("Existing project on path " + path + " with name " + project_dir_name + ".", false);
+            return res;
         }else{
             remove_existing_project(root_path);
         }
@@ -191,16 +210,16 @@ ProjectGenerator::GenerationStatusCode ProjectGenerator::generate(const graph_ty
 
 
     auto res = generate_dir_hierarchy(root_path, ec);
-    if(res != ProjectGenerator::OK){
+    if(!res.success()){
         return res;
     }
     ec.clear();
 
     res = generate_files(diagram, root_path, notation);
-    if(res != ProjectGenerator::OK){
+    if(!res.success()){
         return res;
     }
     ec.clear();
 
-    return ProjectGenerator::GenerationStatusCode::OK;
+    return ProjectGenerator::GenerateResult("Project " + project_dir_name + " is successfully generated on " + path + "path.", true);
 }

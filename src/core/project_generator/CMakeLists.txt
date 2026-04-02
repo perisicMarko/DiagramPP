@@ -14,7 +14,6 @@ target_sources(project_generator INTERFACE
 )
 
 add_subdirectory(view)
-add_subdirectory(generate_result)
 
 target_link_libraries(project_generator INTERFACE
     project_generator_view
