@@ -111,7 +111,7 @@ CppClassView::CppClassView(std::shared_ptr<Composition> composition, QGraphicsOb
     connect(m_add_button, &QPushButton::clicked, this, &CppClassView::on_add_button_clicked);
 
     setAcceptedMouseButtons(Qt::LeftButton | Qt::RightButton);
-    updateBoundingRect();
+    update_bounding_rect();
 }
 
 CppClassView::~CppClassView(){
@@ -163,11 +163,11 @@ void CppClassView::paint(QPainter* painter, const QStyleOptionGraphicsItem* opti
 }
 
 void CppClassView::composition_changed() {
-    updateBoundingRect();
+    update_bounding_rect();
     update();
 }
 
-void CppClassView::updateBoundingRect()
+void CppClassView::update_bounding_rect()
 {
     prepareGeometryChange();
 
@@ -195,7 +195,7 @@ void CppClassView::updateBoundingRect()
 
     m_height += m_add_button->height() + 4;
 
-    updateTextItems();
+    update_text_items();
     update_button();
 }
 
@@ -210,7 +210,7 @@ void CppClassView::update_button()
     }
 }
 
-void CppClassView::updateTextItems()
+void CppClassView::update_text_items()
 {
     // Clear old items
     qDeleteAll(m_textItems);
@@ -282,7 +282,7 @@ void CppClassView::add_new_field(){
     auto new_field = FieldDialog::create_field(scene()->views().first());
     if (new_field) {
         emit  add_field_request(m_composition.get(), new_field);
-        updateBoundingRect();
+        update_bounding_rect();
         update();
     }
 }
@@ -291,7 +291,7 @@ void CppClassView::add_new_method(){
     auto new_method = MethodDialog::create_method(scene()->views().first());
     if (new_method) {
         emit  add_method_request(m_composition.get(), new_method);
-        updateBoundingRect();
+        update_bounding_rect();
         update();
     }
 }
@@ -303,7 +303,7 @@ void CppClassView::edit_field(std::weak_ptr<Field> old_field_weak)
         std::shared_ptr<Field> edited_field = FieldDialog::edit_field(*old_field, scene()->views().first());
         if (edited_field) {
             emit edit_field_request(m_composition.get(), old_field_weak, edited_field);
-            updateBoundingRect();
+            update_bounding_rect();
             update();
         }
     }
@@ -316,14 +316,14 @@ void CppClassView::edit_method(std::weak_ptr<Method> old_method_weak)
         std::shared_ptr<Method> edited_method = MethodDialog::edit_method(*old_method, scene()->views().first());
         if (edited_method) {
             emit edit_method_request(m_composition.get(), old_method_weak, edited_method);
-            updateBoundingRect();
+            update_bounding_rect();
             update();
         }
     }
 }
 
 void CppClassView::mousePressEvent(QGraphicsSceneMouseEvent* event){
-    emit objectClicked(m_composition.get());
+    emit object_clicked(m_composition.get());
     QGraphicsItem::mousePressEvent(event);
 }
 

@@ -2,24 +2,30 @@
 #include <model/base/uml_class_diagram_node.h>
 #include <serializers/node_serializers.h>
 #include <serializers/utils/utils.h>
+#include <QList>
 /*
  * rules:
  * 1) every serialize function is obligated to respect indentation, and print its content inside {} or []
- * 2) no function print new line at the end at passed output_stream, last char should be } or ]
- * 3) DiagramJsonSerializer json is reponsible for printing new lines, commas, and brackets between whole sections(one object or array in json)
+ * 2) no function print new line at the end of the passed output_stream, hence last char should be } or ]
+ * 3) DiagramJsonSerializer is reponsible for printing new lines, commas, and brackets between whole sections(array, object)
  *
  */
 
 /* JSON structure
  * [
  *      {
- *          coords:
- *          node:
+ *          coords: {
+ *              x:
+ *              y:
+ *          }
+ *          node: {
+ *              ...
+ *          }
  *          neighbours: [
  *                {
- *                  coords:
- *                  node:
- *                  branch_type:
+ *                  coords: ...
+ *                  node: ...
+ *                  branch_type: ...
  *                }
  *          ]
  *      }
@@ -41,46 +47,58 @@ void DiagramJsonSerializer::trim_end(std::string& s) const {
     );
 }
 
-void DiagramJsonSerializer::write_coords(std::ostream& output_stream, double x, double y){
-    SerializeHelpers::indent(output_stream, m_indentation_counter);
-    SerializeHelpers::write_with_quotes(output_stream, "coords"); output_stream << ": {\n";
-    ++m_indentation_counter;
+void DiagramJsonSerializer::serialize_coords(std::ostream& output_stream, double x, double y) const{
+    const std::pair<double, double>* value = new std::pair(x, y);
+    const int counter = m_indentation_counter;
 
-    SerializeHelpers::write_indented_field(output_stream, m_indentation_counter, "x", x);
-    output_stream << ",\n";
-    SerializeHelpers::write_indented_field(output_stream, m_indentation_counter, "y", y);
-    output_stream << '\n';
+    SerializeHelpers::write_indented_serialized_field<std::pair<double, double>>(
+        output_stream,
+        counter,
+        "coords",
+        value,
+        [](std::ostream& ostream, const int indentation_counter, const std::pair<double, double>* coords) -> void
+        {
+            SerializeHelpers::indent(ostream, indentation_counter);
+            ostream << "{\n";
 
-    --m_indentation_counter;
-    SerializeHelpers::indent(output_stream, m_indentation_counter); output_stream << '}';
+                SerializeHelpers::write_indented_field(ostream, indentation_counter + 1, "x", coords->first);
+                ostream << ",\n";
+                SerializeHelpers::write_indented_field(ostream, indentation_counter + 1, "y", coords->second);
+                ostream << '\n';
+
+            SerializeHelpers::indent(ostream, indentation_counter);
+            ostream << "}";
+        }
+    );
+
+    delete value;
 }
 
-void DiagramJsonSerializer::write_branch_type(std::ostream& output_stream, BranchType branch_type) const {
+void DiagramJsonSerializer::serialize_branch_type(std::ostream& output_stream, BranchType branch_type) const {
     const std::string& branch_string = get_string_from_branch_type(branch_type);
     SerializeHelpers::write_indented_string_field(output_stream, m_indentation_counter, "branch_type", branch_string);
 }
 
-void DiagramJsonSerializer::serialize_neighbours(std::ostream& output_stream, const std::vector<std::pair<SharedNodePtr, BranchType>>& neighbours){
-    SerializeHelpers::indent(output_stream, m_indentation_counter);
+
+void DiagramJsonSerializer::serialize_neighbours(std::ostream& output_stream, const std::vector<std::pair<SharedNodePtr, BranchType>>& neighbours) const{
+
+    SerializeHelpers::indent(output_stream, m_indentation_counter + 1);
     SerializeHelpers::write_with_quotes(output_stream, "neighbours");
     output_stream << ": ";
     output_stream << "[\n";
-    ++m_indentation_counter;
 
     for (auto neighbour_it = neighbours.begin(); neighbour_it != neighbours.end(); ){
         SerializeHelpers::indent(output_stream, m_indentation_counter); output_stream << "{\n";
-        ++m_indentation_counter;
 
-        write_branch_type(output_stream, neighbour_it->second);
+        serialize_branch_type(output_stream, neighbour_it->second);
         output_stream << ",\n";
 
-        SerializeHelpers::write_indented_serialized_field<Composition>(output_stream, m_indentation_counter, "node", neighbour_it->first.get(), NodeSerializers::serialize_composition_node);
+        SerializeHelpers::write_indented_serialized_field<Composition>(output_stream, m_indentation_counter + 1, "node", neighbour_it->first.get(), NodeSerializers::serialize_composition_node);
         output_stream << ",\n";
 
         auto neighbour = m_board->get_view_from_node(neighbour_it->first);
-        write_coords(output_stream, neighbour->x(), neighbour->y()); output_stream << '\n';
+        serialize_coords(output_stream, neighbour->x(), neighbour->y()); output_stream << '\n';
 
-        --m_indentation_counter;
         if(++neighbour_it == neighbours.end()){
             output_stream << "}\n";
         }else {
@@ -88,7 +106,6 @@ void DiagramJsonSerializer::serialize_neighbours(std::ostream& output_stream, co
         }
     }
 
-    --m_indentation_counter;
     SerializeHelpers::indent(output_stream, m_indentation_counter); output_stream << "]\n";
 }
 
@@ -106,7 +123,7 @@ void DiagramJsonSerializer::serialize(std::ostream& output_stream){
         output_stream << "{\n";
 
         // 1) coords
-        write_coords(output_stream, node_view->x(), node_view->y());
+        serialize_coords(output_stream, node_view->x(), node_view->y());
         output_stream << ",\n";
 
         // 2) node

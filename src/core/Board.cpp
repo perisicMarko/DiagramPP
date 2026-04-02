@@ -8,7 +8,7 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QInputDialog>
-#include "generate_project_dialog.h"
+#include "project_generator/view/generate_project_dialog.h"
 #include <QMessageBox>
 #include <fstream>
 #include "serializers/diagram_json_serializer.h"
@@ -39,7 +39,7 @@ Board::Board(const QString& project_name, QWidget *parent)
     ui->back->setStyleSheet("color: #ffffff;");
 
 
-    ui->linkageMode->setChecked(false);
+    ui->linkage_mode->setChecked(false);
 
     // signals for connecting graph with Board
     connect(diagram, &DiagramGraph::link_added, this, &Board::on_link_added);
@@ -59,21 +59,21 @@ Board::Board(const QString& project_name, QWidget *parent)
     connect(diagram, &DiagramGraph::link_removed, recovery_log, &recoveryLog::remove_link_operation);
     connect(diagram, &DiagramGraph::node_removed, recovery_log, &recoveryLog::remove_node_operation);
 
-    connect(ui->exportJSON, &QPushButton::clicked, this, &Board::exportJSON);
-    connect(ui->exportPNG, &QPushButton::clicked, this, &Board::exportPNG);
+    connect(ui->export_json, &QPushButton::clicked, this, &Board::export_json);
+    connect(ui->export_png, &QPushButton::clicked, this, &Board::export_png);
     connect(ui->generate_project, &QPushButton::clicked, this, &Board::on_generate_project);
 
     // Connect buttons to slots
-    connect(ui->add_class, &QPushButton::clicked, this, &Board::onAddClassClicked);
-    connect(ui->add_struct, &QPushButton::clicked, this, &Board::onAddStructClicked);
-    connect(ui->Inheritance, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->Association, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->Realization, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->Aggregation, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->Composition, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->Dependency, &QPushButton::clicked, this, &Board::onCheckRadioButtonClicked);
-    connect(ui->linkageMode, &QPushButton::clicked, this, &Board::onModeClicked);
-    connect(ui->removeMode, &QPushButton::clicked, this, &Board::onModeClicked);
+    connect(ui->add_class, &QPushButton::clicked, this, &Board::on_add_class_clicked);
+    connect(ui->add_struct, &QPushButton::clicked, this, &Board::on_add_struct_clicked);
+    connect(ui->inheritance, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->association, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->realization, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->aggregation, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->composition, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->dependency, &QPushButton::clicked, this, &Board::on_check_radio_button_clicked);
+    connect(ui->linkage_mode, &QPushButton::clicked, this, &Board::on_mode_clicked);
+    connect(ui->remove_mode, &QPushButton::clicked, this, &Board::on_mode_clicked);
 
     setup_actions();
 }
@@ -124,47 +124,47 @@ Board::~Board()
     delete scene;
 }
 
-void Board::onCheckRadioButtonClicked(){
-    if(ui->Inheritance->isChecked()){
+void Board::on_check_radio_button_clicked(){
+    if(ui->inheritance->isChecked()){
         branch_type = BranchType::INHERITANCE;
-    }else if(ui->Association->isChecked()){
+    }else if(ui->association->isChecked()){
         branch_type = BranchType::ASSOCIATION;
-    }else if(ui->Realization->isChecked()){
+    }else if(ui->realization->isChecked()){
         branch_type = BranchType::REALIZATION;
-    }else if(ui->Aggregation->isChecked()){
+    }else if(ui->aggregation->isChecked()){
         branch_type = BranchType::AGGREGATION;
-    }else if(ui->Composition->isChecked()){
+    }else if(ui->composition->isChecked()){
         branch_type = BranchType::COMPOSITION;
     }else{
         branch_type = BranchType::DEPENDENCY;
     }
 }
 
-void Board::onModeClicked(){
-    if(!linkageMode && !removeMode) {
-        linkageMode = ui->linkageMode->isChecked();
-        removeMode = ui->removeMode->isChecked();
+void Board::on_mode_clicked(){
+    if(!linkage_mode && !remove_mode) {
+        linkage_mode = ui->linkage_mode->isChecked();
+        remove_mode = ui->remove_mode->isChecked();
     }
-    else if(linkageMode) {
-        linkageMode = false;
-        if(removeMode != ui->removeMode->isChecked()) {
-            removeMode = true;
+    else if(linkage_mode) {
+        linkage_mode = false;
+        if(remove_mode != ui->remove_mode->isChecked()) {
+            remove_mode = true;
         }
     }
     else {
-        removeMode = false;
-        if(linkageMode != ui->linkageMode->isChecked()) {
-            linkageMode = true;
+        remove_mode = false;
+        if(linkage_mode != ui->linkage_mode->isChecked()) {
+            linkage_mode = true;
         }
     }
-    ui->linkageMode->setChecked(linkageMode);
-    ui->removeMode->setChecked(removeMode);
-    // linkageMode = ui->linkageMode->isChecked();
-    // removeMode = ui->removeMode->isChecked();
-    // if(linkageMode && removeMode){
-    //     ui->linkageMode->setChecked(false);
-    //     ui->removeMode->setChecked(false);
-    //     linkageMode = removeMode = false;
+    ui->linkage_mode->setChecked(linkage_mode);
+    ui->remove_mode->setChecked(remove_mode);
+    // linkage_mode = ui->linkage_mode->isChecked();
+    // remove_mode = ui->remove_mode->isChecked();
+    // if(linkage_mode && remove_mode){
+    //     ui->linkage_mode->setChecked(false);
+    //     ui->remove_mode->setChecked(false);
+    //     linkage_mode = remove_mode = false;
     // }
     first_activated = second_activated = nullptr;
 }
@@ -195,7 +195,7 @@ void Board::execute_remove_branch(SharedNodePtr from, SharedNodePtr to, BranchTy
 
 
 void Board::on_object_clicked(Composition* clicked_object){
-    if(!linkageMode && !removeMode){
+    if(!linkage_mode && !remove_mode){
         return;
     }
     if(!first_activated){
@@ -204,15 +204,15 @@ void Board::on_object_clicked(Composition* clicked_object){
     }
     second_activated = diagram->find_pointer_owner(clicked_object);
 
-    if((first_activated == second_activated) && removeMode){
+    if((first_activated == second_activated) && remove_mode){
         execute_remove_node_with_branches(first_activated);
         first_activated = second_activated = nullptr;
         return;
     }
 
-    if((first_activated && second_activated) && linkageMode){
+    if((first_activated && second_activated) && linkage_mode){
         execute_add_branch(first_activated, second_activated, branch_type);
-    }else if((first_activated && second_activated) && removeMode){
+    }else if((first_activated && second_activated) && remove_mode){
         execute_remove_branch(first_activated, second_activated, branch_type);
     }
 
@@ -224,8 +224,8 @@ void Board::on_object_clicked(Composition* clicked_object){
         first_activated = second_activated = nullptr;
 }
 
-void Board::onAddClassClicked()     { openNodeFactory(NodeType::Class);  }
-void Board::onAddStructClicked() { openNodeFactory(NodeType::Struct); }
+void Board::on_add_class_clicked()     { open_node_factory(NodeType::Class);  }
+void Board::on_add_struct_clicked() { open_node_factory(NodeType::Struct); }
 
 void Board::on_add_field_requested(Composition *node, std::shared_ptr<Field> field)
 {
@@ -271,7 +271,7 @@ void Board::on_edit_method_requested(Composition *node, std::weak_ptr<Method> ol
 }
 
 
-void Board::openNodeFactory(NodeType node_type) {
+void Board::open_node_factory(NodeType node_type) {
     QString label;
     switch (node_type) {
         case NodeType::Class:  label = "class"; break;
@@ -288,11 +288,11 @@ void Board::openNodeFactory(NodeType node_type) {
     );
 
     if (dialog.exec() == QDialog::Accepted && !dialog.textValue().isEmpty()) {
-        onGenerateClicked(dialog.textValue(), node_type);
+        on_generate_clicked(dialog.textValue(), node_type);
     }
 }
 
-void Board::onGenerateClicked(const QString& class_name, NodeType node_type) {
+void Board::on_generate_clicked(const QString& class_name, NodeType node_type) {
     switch(node_type) {
         case NodeType::Class: {
             add_item(std::make_shared<CPPClass>(class_name));
@@ -318,7 +318,7 @@ void Board::add_item(std::shared_ptr<Composition> node, const double coord_x, co
     scene->addItem(item);
     execute_add_node(node);
 
-    connect(item, &CppClassView::objectClicked, this, &Board::on_object_clicked);
+    connect(item, &CppClassView::object_clicked, this, &Board::on_object_clicked);
 
     connect(item, &CppClassView::add_field_request, recovery_log, &recoveryLog::add_field_operation);
     connect(item, &CppClassView::add_method_request, recovery_log, &recoveryLog::add_method_operation);
@@ -329,7 +329,7 @@ void Board::add_item(std::shared_ptr<Composition> node, const double coord_x, co
     connect(item, &CppClassView::edit_method_request, this, &Board::on_edit_method_requested);
 }
 
-void Board::exportPNG(){
+void Board::export_png(){
     QString file_name = QFileDialog::getSaveFileName(
             this,
             "Export Diagram as PNG",
@@ -371,7 +371,7 @@ void Board::exportPNG(){
     }
 }
 
-void Board::exportJSON() {
+void Board::export_json() {
     QString filePath = QFileDialog::getSaveFileName(
         this,
         "Export Diagram as JSON",
@@ -404,44 +404,15 @@ void Board::exportJSON() {
 void Board::on_generate_project(){
     generateProjectDialog dialog(this);
     if(dialog.exec() == QDialog::Accepted){
-        std::string path = dialog.get_selected_path().toStdString();
-        ProjectGenerator::FileNameNotation notation = dialog.get_selected_notation();
-        ProjectGenerator::ReplaceToggle toggle = dialog.get_selected_toggle();
         std::string project_dir_name = dialog.get_project_dir_name().toStdString();
-        ProjectGenerator::GenerationStatusCode status = ProjectGenerator::generate(
+        auto result = ProjectGenerator::generate(
             diagram->get_diagram(),
-            path,
+            dialog.get_selected_path().toStdString(),
             project_dir_name,
-            notation,
-            toggle
+            dialog.get_selected_notation(),
+            dialog.get_selected_toggle()
             );
-
-        if(status != ProjectGenerator::GenerationStatusCode::OK){
-            QString err_message;
-            switch (status)
-            {
-            case ProjectGenerator::GenerationStatusCode::EXISTING_PROJECT_DIR_ON_PATH:
-                err_message = "Directory with a given name already exists on path. Choose a different name or replace it.";
-                break;
-            case ProjectGenerator::GenerationStatusCode::PERMISSION_DENIED:
-                err_message = "Permission denied.";
-                break;
-            case ProjectGenerator::GenerationStatusCode::NO_MEMORY_SPACE:
-                err_message = "No enough memory on the disc.";
-                break;
-            case ProjectGenerator::GenerationStatusCode::FILE_NOT_CREATED:
-                err_message = "Error while generating file.";
-                break;
-            case ProjectGenerator::GenerationStatusCode::NO_SUCH_DIR:
-                err_message = "The selected path does not exist. Please choose an existing directory.";
-                break;
-            default:
-                err_message = "";
-            }
-            QMessageBox::warning(this, "Warning", err_message);
-        }else{
-            QMessageBox::information(this, "Success", "Project is generated on path: \n" + QString::fromStdString(path));
-        }
+        QMessageBox::warning(this, (result.success() ? "Success" : "Warning"), QString::fromStdString(result.message()));
     }
 }
 
@@ -481,4 +452,3 @@ void Board::on_node_added(SharedNodePtr target) {
     auto node = get_view_from_node(target);
     emit node_added(node);
 }
-
