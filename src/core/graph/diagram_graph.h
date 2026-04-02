@@ -34,7 +34,7 @@ public:
     bool add_branch(SharedNodePtr from, SharedNodePtr to, BranchType branch_type, std::string& error_message);
     bool remove_branch(SharedNodePtr from, SharedNodePtr to, BranchType branch_type);
 
-    SharedNodePtr find_pointer_owner(Composition *node_view);
+    SharedNodePtr find_pointer_owner(Composition *node_view) const;
 
 #if DEBUG_MODE >= 1
     void show_diagram();
@@ -49,7 +49,6 @@ signals:
     void node_added(SharedNodePtr node);
 
 private:
-    // disscussion, shared or weak
     graph_type m_diagram;
     void remove_neighbour(SharedNodePtr from, SharedNodePtr to, BranchType branch_type);
     void add_neighbour(SharedNodePtr from, SharedNodePtr to, BranchType branch_type);

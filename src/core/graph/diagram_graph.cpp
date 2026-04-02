@@ -42,7 +42,7 @@ std::vector<DiagramGraph::BranchEdge> DiagramGraph::get_branches_for_node(Shared
         return branches;
     }
 
-    // find all branches where node is either from or to node
+    // find all branches where node is either from node or to node
     for(const auto& [from_node, neighbours] : m_diagram){
         for(const auto& [to_node, branch_type] : neighbours){
             if(from_node == node || to_node == node){
@@ -77,7 +77,7 @@ bool DiagramGraph::add_branch(SharedNodePtr from, SharedNodePtr to, BranchType b
 }
 
 
-SharedNodePtr DiagramGraph::find_pointer_owner(Composition* node_view)
+SharedNodePtr DiagramGraph::find_pointer_owner(Composition* node_view) const
 {
     for(auto node : m_diagram){
         if(node.first.get() == node_view){
