@@ -33,7 +33,6 @@
  *
  */
 
-
 DiagramJsonSerializer::DiagramJsonSerializer(Board* board)
     : m_board(board), m_indentation_counter(0)
 {
@@ -48,14 +47,14 @@ void DiagramJsonSerializer::trim_end(std::string& s) const {
 }
 
 void DiagramJsonSerializer::serialize_coords(std::ostream& output_stream, double x, double y) const{
-    const std::pair<double, double>* value = new std::pair(x, y);
+    auto value = std::make_pair(x, y);
     const int counter = m_indentation_counter;
 
     SerializeHelpers::write_indented_serialized_field<std::pair<double, double>>(
         output_stream,
         counter,
         "coords",
-        value,
+        &value,
         [](std::ostream& ostream, const int indentation_counter, const std::pair<double, double>* coords) -> void
         {
             SerializeHelpers::indent(ostream, indentation_counter);
@@ -70,8 +69,6 @@ void DiagramJsonSerializer::serialize_coords(std::ostream& output_stream, double
             ostream << "}";
         }
     );
-
-    delete value;
 }
 
 void DiagramJsonSerializer::serialize_branch_type(std::ostream& output_stream, BranchType branch_type) const {
