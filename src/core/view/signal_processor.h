@@ -2,7 +2,7 @@
 #define SIGNAL_PROCESSOR_H
 
 #include "view/cpp_class_view.h"
-#include "model/base/branches.h"
+#include "diagram_node/model/base/branches.h"
 #include <QObject>
 
 

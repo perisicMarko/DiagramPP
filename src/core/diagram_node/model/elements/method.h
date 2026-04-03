@@ -1,9 +1,9 @@
 #ifndef METHOD_H
 #define METHOD_H
 
-#include <model/elements/class_element.h>
-#include <model/elements/argument.h>
-#include <model/base/visibility.h>
+#include <diagram_node/model/elements/class_element.h>
+#include <diagram_node/model/elements/argument.h>
+#include <diagram_node/model/base/visibility.h>
 #include <QString>
 #include <QVector>
 #include <optional>

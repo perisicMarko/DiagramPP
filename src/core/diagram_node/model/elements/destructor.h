@@ -1,7 +1,7 @@
 #ifndef DESTRUCTOR_H
 #define DESTRUCTOR_H
 
-#include <model/elements/class_element.h>
+#include <diagram_node/model/elements/class_element.h>
 #include <QString>
 #include <QVector>
 #include <optional>

@@ -1,5 +1,5 @@
 #include <serializers/diagram_json_serializer.h>
-#include <model/base/uml_class_diagram_node.h>
+#include <diagram_node/model/base/uml_class_diagram_node.h>
 #include <serializers/node_serializers.h>
 #include <serializers/utils/utils.h>
 #include <QList>

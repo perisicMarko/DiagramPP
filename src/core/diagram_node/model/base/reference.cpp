@@ -1,4 +1,4 @@
-// #include "model/base/reference.h"
+// #include "diagram_node/model/base/reference.h"
 
 // QString get_symbol(Reference reference) {
 //     switch(reference) {

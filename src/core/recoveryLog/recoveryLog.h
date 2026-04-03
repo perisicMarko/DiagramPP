@@ -3,8 +3,8 @@
 
 #include "QObject"
 #include "graph/diagram_graph.h"
-#include "model/elements/field.h"
-#include "model/elements/method.h"
+#include "diagram_node/model/elements/field.h"
+#include "diagram_node/model/elements/method.h"
 #include <iomanip>
 #include <fstream>
 #include <filesystem>

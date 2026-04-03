@@ -2,7 +2,7 @@
 #define METHOD_DIALOG_H
 
 #include <view/member_dialog_base.h>
-#include <model/elements/method.h>
+#include <diagram_node/model/elements/method.h>
 #include <QComboBox>
 #include <QPlainTextEdit>
 

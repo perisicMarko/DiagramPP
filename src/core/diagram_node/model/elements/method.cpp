@@ -1,4 +1,4 @@
-#include "model/elements/method.h"
+#include "diagram_node/model/elements/method.h"
 
 Method::Method(const QString& name, const QString& return_type, Visibility visibility, MethodKind method_kind, const QList<Argument*>& arguments, const QString& definition_block)
     : IClassElement(ElementRank::Method, name, visibility),

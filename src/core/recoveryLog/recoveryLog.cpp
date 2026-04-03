@@ -1,11 +1,11 @@
-#include "recoveryLog.h"
+#include "recoveryLog/recoveryLog.h"
 #include <ctime>
 #include <sstream>
 #include <iostream>
 #include <sys/types.h>
 #include <unistd.h>
 #include <pwd.h>
-#include <model/elements/composition/composition.h>
+#include <diagram_node/model/elements/composition/composition.h>
 #include <QDebug>
 
 recoveryLog::recoveryLog(const std::string& _file_name) : file_name(_file_name){

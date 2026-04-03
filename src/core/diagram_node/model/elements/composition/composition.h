@@ -1,14 +1,14 @@
 #ifndef COMPOSITION_H
 #define COMPOSITION_H
 
-#include <model/base/uml_class_diagram_node.h>
-#include <model/base/visibility.h>
-#include <model/elements/field.h>
-#include <model/elements/method.h>
-#include <model/elements/constructor/constructor.h>
-#include <model/elements/constructor/copy_constructor.h>
-#include <model/elements/constructor/default_constructor.h>
-#include <model/elements/destructor.h>
+#include <diagram_node/model/base/uml_class_diagram_node.h>
+#include <diagram_node/model/base/visibility.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/elements/method.h>
+#include <diagram_node/model/elements/constructor/constructor.h>
+#include <diagram_node/model/elements/constructor/copy_constructor.h>
+#include <diagram_node/model/elements/constructor/default_constructor.h>
+#include <diagram_node/model/elements/destructor.h>
 #include <QString>
 #include <QVector>
 #include <QMap>

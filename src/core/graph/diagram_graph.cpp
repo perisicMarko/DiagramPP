@@ -1,5 +1,5 @@
 #include "graph/diagram_graph.h"
-#include <model/elements/composition/composition.h>
+#include <diagram_node/model/elements/composition/composition.h>
 #include "validator/validator.h"
 #include <QDebug>
 

@@ -1,4 +1,4 @@
-#include "model/base/visibility.h"
+#include "diagram_node/model/base/visibility.h"
 
 QString get_declaration(Visibility visibility) {
     switch(visibility) {

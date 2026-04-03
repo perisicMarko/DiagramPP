@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
-#include <model/elements/constructor/default_constructor.h>
-#include <model/base/visibility.h>
+#include <diagram_node/model/elements/constructor/default_constructor.h>
+#include <diagram_node/model/base/visibility.h>
 
 TEST_CASE("DefaultConstructor - with arguments") {
     DefaultConstructor ctor("MyClass", { new Argument("x", "int"), new Argument("y", "double") }, Visibility::Public);

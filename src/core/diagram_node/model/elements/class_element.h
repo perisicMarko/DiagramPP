@@ -3,7 +3,7 @@
 
 #include <QString>
 #include <optional>
-#include <model/base/visibility.h>
+#include <diagram_node/model/base/visibility.h>
 
 enum class ElementRank {
     Constructor,

@@ -4,7 +4,7 @@
 #include <vector>
 #include <utility>
 #include <map>
-#include <model/base/branches.h>
+#include <diagram_node/model/base/branches.h>
 #include <QObject>
 
 #define DEBUG_MODE 2

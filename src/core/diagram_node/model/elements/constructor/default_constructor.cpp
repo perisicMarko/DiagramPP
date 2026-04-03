@@ -1,4 +1,4 @@
-#include "model/elements/constructor/default_constructor.h"
+#include "diagram_node/model/elements/constructor/default_constructor.h"
 
 DefaultConstructor::DefaultConstructor(const QString& class_name, const QVector<Argument*>& arguments, Visibility visibility)
     : Constructor(class_name, arguments, visibility) {}

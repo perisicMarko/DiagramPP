@@ -1,14 +1,11 @@
-add_library(validator INTERFACE)
+add_library(validator STATIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/validator.cpp
+)
 
-target_include_directories(validator INTERFACE
+target_include_directories(validator PUBLIC
     ${PROJECT_SOURCE_DIR}/src
     ${PROJECT_SOURCE_DIR}/src/core
     ${CMAKE_CURRENT_BINARY_DIR}
 )
 
-target_link_libraries(validator INTERFACE Qt${QT_VERSION_MAJOR}::Widgets)
-
-target_sources(validator INTERFACE
-    ${CMAKE_CURRENT_SOURCE_DIR}/validator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/validator.h
-)
+target_link_libraries(validator PUBLIC Qt${QT_VERSION_MAJOR}::Widgets)

@@ -1,4 +1,4 @@
-#include "model/elements/argument.h"
+#include "diagram_node/model/elements/argument.h"
 
 Argument::Argument(const QString& name, const QString& type)
     : name(name), type(type){

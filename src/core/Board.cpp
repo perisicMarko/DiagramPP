@@ -1,10 +1,9 @@
 #include "Board.h"
 #include "view/cpp_class_view.h"
-#include "model/elements/composition/cpp_struct.h"
-#include "model/elements/composition/cpp_class.h"
+#include "diagram_node/model/elements/composition/cpp_struct.h"
+#include "diagram_node/model/elements/composition/cpp_class.h"
 #include <QGraphicsView>
 #include "src/ui/ui_Board.h"
-#include "model/elements/type/regular_type.h"
 #include <QFileDialog>
 #include <QDir>
 #include <QInputDialog>

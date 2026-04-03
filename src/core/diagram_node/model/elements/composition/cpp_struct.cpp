@@ -1,4 +1,4 @@
-#include "model/elements/composition/cpp_struct.h"
+#include "diagram_node/model/elements/composition/cpp_struct.h"
 
 CPPStruct::CPPStruct(const QString& name, Visibility visibility, std::optional<std::pair<Visibility, Composition*>> inheritance)
     : Composition(name, visibility, inheritance) {}

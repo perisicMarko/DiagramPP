@@ -2,7 +2,7 @@
 #define DEFAULT_CONSTRUCTOR_H
 
 #include "constructor.h"
-#include <model/elements/argument.h>
+#include <diagram_node/model/elements/argument.h>
 #include <QString>
 #include <QVector>
 

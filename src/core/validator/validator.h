@@ -1,7 +1,7 @@
 #ifndef VALIDATOR_H
 #define VALIDATOR_H
 
-#include "model/base/branches.h"
+#include "diagram_node/model/base/branches.h"
 #include "graph/diagram_graph.h"
 
 namespace Validator {

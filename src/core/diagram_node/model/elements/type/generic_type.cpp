@@ -1,4 +1,4 @@
-// #include "model/elements/type/generic_type.h"
+// #include "diagram_node/model/elements/type/generic_type.h"
 
 // GenericType::GenericType(std::unique_ptr<IType> outer_type, std::unique_ptr<IType> inner_type)
 //     : outer_type(std::move(outer_type)), inner_type(std::move(inner_type)) {}

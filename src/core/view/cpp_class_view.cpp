@@ -1,7 +1,7 @@
 #include "view/cpp_class_view.h"
-#include "model/elements/composition/composition.h"
-#include "model/elements/composition/cpp_class.h"
-#include "model/elements/composition/cpp_struct.h"
+#include "diagram_node/model/elements/composition/composition.h"
+#include "diagram_node/model/elements/composition/cpp_class.h"
+#include "diagram_node/model/elements/composition/cpp_struct.h"
 #include "view/field_dialog.h"
 #include "view/method_dialog.h"
 #include <QPainter>

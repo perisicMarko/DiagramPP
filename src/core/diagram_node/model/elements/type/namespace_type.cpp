@@ -1,4 +1,4 @@
-// #include "model/elements/type/namespace_type.h"
+// #include "diagram_node/model/elements/type/namespace_type.h"
 
 // NamespaceType::NamespaceType(const QString& namespace_, std::unique_ptr<IType> type)
 //     : namespace_(namespace_), type(std::move(type)) {}

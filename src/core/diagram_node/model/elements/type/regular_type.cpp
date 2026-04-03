@@ -1,4 +1,4 @@
-// #include "model/elements/type/regular_type.h"
+// #include "diagram_node/model/elements/type/regular_type.h"
 
 // RegularType::RegularType(const QString& name) : name(name) {}
 

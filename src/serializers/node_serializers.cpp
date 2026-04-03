@@ -1,5 +1,5 @@
-#include <model/elements/composition/cpp_class.h>
-#include <model/elements/composition/cpp_struct.h>
+#include <diagram_node/model/elements/composition/cpp_class.h>
+#include <diagram_node/model/elements/composition/cpp_struct.h>
 #include <serializers/node_serializers.h>
 #include <serializers/utils/utils.h>
 #include <serializers/composition_element_serializers.h>

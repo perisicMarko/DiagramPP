@@ -10,7 +10,7 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QCheckBox>
-#include <model/base/visibility.h>
+#include <diagram_node/model/base/visibility.h>
 
 class IClassElement;
 

@@ -1,4 +1,4 @@
-#include "model/elements/class_element.h"
+#include "diagram_node/model/elements/class_element.h"
 
 
 IClassElement::IClassElement(ElementRank rank, const QString& name, Visibility vis)

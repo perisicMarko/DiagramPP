@@ -1,7 +1,7 @@
-#include <model/elements/composition/composition.h>
-#include "model/elements/constructor/default_constructor.h"
-#include "model/elements/constructor/copy_constructor.h"
-#include "model/elements/argument.h"
+#include <diagram_node/model/elements/composition/composition.h>
+#include "diagram_node/model/elements/constructor/default_constructor.h"
+#include "diagram_node/model/elements/constructor/copy_constructor.h"
+#include "diagram_node/model/elements/argument.h"
 #include <algorithm>
 
 Composition::Composition(const QString& name, Visibility visibility, std::optional<std::pair<Visibility, Composition*>> inheritance)

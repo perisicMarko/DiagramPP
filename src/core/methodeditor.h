@@ -2,7 +2,7 @@
 #define METHODEDITOR_H
 
 #include <QWidget>
-#include <model/elements/method.h>
+#include <diagram_node/model/elements/method.h>
 
 namespace Ui {
 class MethodEditor;

@@ -28,6 +28,11 @@ set(CMAKE_AUTORCC ON)
 # Pronađi Qt
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+
+set(CMAKE_AUTOUIC_SEARCH_PATHS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
+)
+
 add_subdirectory(src)
 
 set(TEST_SOURCES
@@ -40,10 +45,6 @@ set(TEST_SOURCES
     test/test_destructor.cpp
     test/test_copy_constructor.cpp
     test/test_command_manager.cpp
-)
-
-set(CMAKE_AUTOUIC_SEARCH_PATHS
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
 )
 
 # Qt executable

@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include "validator/validator.h"
-#include "model/base/branches.h"
-#include "model/elements/composition/composition.h"
-#include "model/elements/composition/cpp_class.h"
+#include "diagram_node/model/base/branches.h"
+#include "diagram_node/model/elements/composition/composition.h"
+#include "diagram_node/model/elements/composition/cpp_class.h"
 #include "graph/diagram_graph.h"
 #include <memory>
 

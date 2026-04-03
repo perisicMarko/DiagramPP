@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include <model/elements/method.h>
+#include <diagram_node/model/elements/method.h>
 
 TEST_CASE("Method - Regular") {
     Method m("method", "void", Visibility::Private, MethodKind::Regular, { new Argument("bar", "int"), new Argument("foo", "double")});

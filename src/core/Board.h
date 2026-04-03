@@ -5,8 +5,8 @@
 #include "recoveryLog/recoveryLog.h"
 #include <QWidget>
 #include <QGraphicsScene>
-#include <model/elements/field.h>
-#include <model/elements/method.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/elements/method.h>
 #include "view/cpp_class_view.h"
 
 

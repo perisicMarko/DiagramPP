@@ -1,4 +1,4 @@
-#include "model/elements/constructor/constructor.h"
+#include "diagram_node/model/elements/constructor/constructor.h"
 
 Constructor::Constructor(const QString& class_name, const QVector<Argument*>& arguments, Visibility visibility)
     : IClassElement(ElementRank::Constructor, "", visibility),

@@ -1,4 +1,4 @@
-// #include "model/elements/type/pointer_type.h"
+// #include "diagram_node/model/elements/type/pointer_type.h"
 
 // PointerType::PointerType(std::unique_ptr<IType> type)
 //     : type(std::move(type)) {}

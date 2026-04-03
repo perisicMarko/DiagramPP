@@ -5,7 +5,7 @@
 #include <string_view>
 #include <map>
 #include <vector>
-#include <model/base/branches.h>
+#include <diagram_node/model/base/branches.h>
 #include <graph/diagram_graph.h>
 
 class IUMLClassDiagramNode;

@@ -3,8 +3,8 @@
 #include <commandManager/add_node_command.h>
 #include <commandManager/remove_node_command.h>
 #include <commandManager/composite_command.h>
-#include <model/elements/composition/cpp_class.h>
-#include <model/base/visibility.h>
+#include <diagram_node/model/elements/composition/cpp_class.h>
+#include <diagram_node/model/base/visibility.h>
 #include <memory>
 
 class MockCommand : public Command {

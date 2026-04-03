@@ -4,11 +4,11 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <ostream>
-#include <model/elements/field.h>
-#include <model/elements/constructor/default_constructor.h>
-#include <model/elements/destructor.h>
-#include <model/elements/method.h>
-#include <model/elements/argument.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/elements/constructor/default_constructor.h>
+#include <diagram_node/model/elements/destructor.h>
+#include <diagram_node/model/elements/method.h>
+#include <diagram_node/model/elements/argument.h>
 
 
 /*

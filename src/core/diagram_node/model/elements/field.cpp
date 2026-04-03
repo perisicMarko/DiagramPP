@@ -1,4 +1,4 @@
-#include "model/elements/field.h"
+#include "diagram_node/model/elements/field.h"
 
 Field::Field(QString name, QString type, Visibility visibility, std::optional<QString> destruction)
     : IClassElement(ElementRank::Field, name, visibility),

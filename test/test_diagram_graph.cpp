@@ -1,7 +1,7 @@
 #include "graph/diagram_graph.h"
-#include "model/elements/composition/cpp_class.h"
+#include "diagram_node/model/elements/composition/cpp_class.h"
 #include <memory>
-#include <model/base/visibility.h>
+#include <diagram_node/model/base/visibility.h>
 #include <catch2/catch_test_macros.hpp>
 
 TEST_CASE("DiagramGraph::add_node(SharedNodePtr) tests")

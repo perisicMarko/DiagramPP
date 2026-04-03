@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
-#include <model/elements/field.h>
-#include <model/base/visibility.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/base/visibility.h>
 
 TEST_CASE("Field") {
     Field f("x", "int", Visibility::Private);

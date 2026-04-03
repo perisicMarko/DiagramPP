@@ -2,7 +2,7 @@
 #define CPP_STRUCT_H
 
 #include "composition.h"
-#include <model/base/visibility.h>
+#include <diagram_node/model/base/visibility.h>
 #include <QString>
 #include <optional>
 

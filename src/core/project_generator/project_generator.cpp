@@ -2,7 +2,7 @@
 #include "project_generator.h"
 #include "graph/diagram_graph.h"
 #include <unordered_set>
-#include <model/elements/composition/composition.h>
+#include <diagram_node/model/elements/composition/composition.h>
 #include <fstream>
 #include <filesystem>
 

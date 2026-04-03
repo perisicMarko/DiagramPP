@@ -1,5 +1,5 @@
-#include "model/elements/destructor.h"
-#include "model/elements/field.h"
+#include "diagram_node/model/elements/destructor.h"
+#include "diagram_node/model/elements/field.h"
 
 Destructor::Destructor(const QString& class_name, const QVector<std::shared_ptr<Field>>& fields, bool is_virtual)
     : IClassElement(ElementRank::Destructor, "", Visibility::Public),

@@ -2,7 +2,7 @@
 #define CLASS_ELEMENT_TEXT_H
 
 #include <QGraphicsTextItem>
-#include <model/elements/class_element.h>
+#include <diagram_node/model/elements/class_element.h>
 
 class ClassElementText: public QGraphicsTextItem {
     Q_OBJECT

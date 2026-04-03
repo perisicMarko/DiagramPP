@@ -1,4 +1,4 @@
-#include "model/elements/constructor/copy_constructor.h"
+#include "diagram_node/model/elements/constructor/copy_constructor.h"
 
 CopyConstructor::CopyConstructor(const QString& class_name, const QList<std::shared_ptr<Field>>& class_fields, Visibility visibility)
     : Constructor(class_name, {new Argument("other", "const " + class_name + "&")},

@@ -1,4 +1,4 @@
-#include "model/elements/composition/cpp_class.h"
+#include "diagram_node/model/elements/composition/cpp_class.h"
 
 CPPClass::CPPClass(const QString& name, Visibility visibility, std::optional<std::pair<Visibility, Composition*>> inheritance)
     : Composition(name, visibility, inheritance) {}

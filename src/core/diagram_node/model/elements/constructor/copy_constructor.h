@@ -1,10 +1,10 @@
 #ifndef COPY_CONSTRUCTOR_H
 #define COPY_CONSTRUCTOR_H
 
-#include "constructor.h"
-#include <model/base/visibility.h>
-#include <model/elements/argument.h>
-#include <model/elements/field.h>
+#include "diagram_node/model/elements/constructor/constructor.h"
+#include <diagram_node/model/base/visibility.h>
+#include <diagram_node/model/elements/argument.h>
+#include <diagram_node/model/elements/field.h>
 #include <QString>
 #include <QVector>
 

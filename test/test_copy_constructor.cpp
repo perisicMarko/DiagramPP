@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
-#include <model/elements/constructor/copy_constructor.h>
-#include <model/elements/field.h>
-#include <model/base/visibility.h>
+#include <diagram_node/model/elements/constructor/copy_constructor.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/base/visibility.h>
 
 TEST_CASE("CopyConstructor - with fields") {
     QList<std::shared_ptr<Field>> fields = {

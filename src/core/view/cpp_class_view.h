@@ -7,11 +7,11 @@
 #include <QPushButton>
 #include <QGraphicsProxyWidget>
 #include <QGraphicsSceneMouseEvent>
-#include <model/elements/composition/composition.h>
-#include "model/base/branches.h"
+#include <diagram_node/model/elements/composition/composition.h>
+#include "diagram_node/model/base/branches.h"
 #include "graph/diagram_graph.h"
-#include <model/elements/field.h>
-#include <model/elements/method.h>
+#include <diagram_node/model/elements/field.h>
+#include <diagram_node/model/elements/method.h>
 
 class DiagramGraph;
 

@@ -1,8 +1,8 @@
 #ifndef NODE_SERIALIZERS_H
 #define NODE_SERIALIZERS_H
 
-#include <model/elements/composition/composition.h>
-#include <model/base/uml_class_diagram_node.h>
+#include <diagram_node/model/elements/composition/composition.h>
+#include <diagram_node/model/base/uml_class_diagram_node.h>
 #include <QJsonObject>
 
 namespace NodeSerializers

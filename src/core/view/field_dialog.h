@@ -2,7 +2,7 @@
 #define FIELD_DIALOG_H
 
 #include <view/member_dialog_base.h>
-#include <model/elements/field.h>
+#include <diagram_node/model/elements/field.h>
 
 class FieldDialog final: public MemberDialogBase
 {
